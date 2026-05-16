@@ -96,3 +96,12 @@ jobs:       # ← todos los jobs van anidados aquí
         echo "Repo: $GITHUB_REPOSITORY"
         echo "Evento: $GITHUB_EVENT_NAME"
         echo "Runner: $RUNNER_OS"
+  deploy:
+    needs: docs
+    if: github.ref == 'refs/heads/main'  # Solo en rama main
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to production
+        run: echo "Deploying..."
+        # if: github.event_name == 'push'   # Solo en push, no en PR
+        #run: echo "Deploying..."
